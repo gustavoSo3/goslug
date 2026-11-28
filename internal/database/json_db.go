@@ -18,12 +18,20 @@ type JSONDB struct {
 	mu           sync.Mutex
 }
 
+func (db *JSONDB) SetFilePath(filepath string) error {
+	if filepath == "" {
+		return errors.New("A valid path is needed")
+	}
+	db.jsonFilepath = filepath
+	return nil
+}
+
 func (db *JSONDB) Load() error {
 	db.mu.Lock()
 	defer db.mu.Unlock()
-	// Set default path for storage file
+
 	if db.jsonFilepath == "" {
-		db.jsonFilepath = "./data/redirects.json"
+		db.SetFilePath("./data/redirects.json")
 	}
 
 	//Open file
@@ -62,8 +70,8 @@ func (db *JSONDB) Save() error {
 	db.mu.Lock()
 	defer db.mu.Unlock()
 	//Prepare data
-	//jsonData, err := json.MarshalIndent(db, "", "	")
-	jsonData, err := json.Marshal(db)
+	jsonData, err := json.MarshalIndent(db, "", "	")
+	//jsonData, err := json.Marshal(db)
 	if err != nil {
 		return err
 	}

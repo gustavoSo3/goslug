@@ -2,9 +2,9 @@ package main
 
 import (
 	"goslug/configs/credentials"
+	"goslug/internal/api"
 	"goslug/internal/database"
 	"goslug/internal/handlers"
-	"goslug/internal/handlers/api"
 	"goslug/internal/logger"
 	"goslug/internal/middleware"
 	"goslug/internal/utils"
@@ -38,13 +38,25 @@ func main() {
 		logger.Log("DATABASE MEMORY_DB Initialized")
 		database.RedirectDB = memoryDB
 	case "json":
+
+		// If we have a path in the STORAGE_FILE_PATH env, we use it
+		// default "./data/redirects.json"
+		var STORAGE_FILE_PATH string = utils.SetEnv("STORAGE_FILE_PATH", "./data/redirects.json")
 		var jsonDB *database.JSONDB = &database.JSONDB{}
+
+		err = jsonDB.SetFilePath(STORAGE_FILE_PATH)
+		if err != nil {
+			logger.Error("JSON_DB Invalid file path: "+STORAGE_FILE_PATH, err.Error())
+			os.Exit(1)
+		}
+
 		err = jsonDB.Load()
 		if err != nil {
 			logger.Error("JSON_DB Initialization failed: " + err.Error())
 			os.Exit(1)
 		}
 		logger.Log("DATABASE JSON_DB Initialized")
+
 		database.RedirectDB = jsonDB
 	default:
 		logger.Error("INVALID_ENV STORAGE_DRIVER ", STORAGE_DRIVER)
