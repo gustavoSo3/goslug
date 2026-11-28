@@ -79,10 +79,14 @@ GoSlug supports configuration through environment variables:
 
 | Variable | Default Value | Description |
 | :--- | :--- | :--- |
+| `HOST` | `localhost` | Port for the HTTP server to listen on. Change to `0.0.0.0` when using docker |
 | `PORT` | `8080` | Port for the HTTP server to listen on |
 | `USERNAME` | `admin` | Admin username for dashboard access |
 | `PASSWORD` | `password` | Admin password for dashboard access |
+| --- | --- | --- |
 | `STORAGE_DRIVER` | `json` | Storage engine choice (`json` or `memory`) |
+| `STORAGE_FILE_PATH` | `./data/redirects.json` | Only in use with json storage driver |
+
 
 ### 2.1. Running Locally
 

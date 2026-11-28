@@ -1,1 +1,6 @@
-./bin
+.priv
+.env
+
+
+bin
+data
