@@ -60,7 +60,6 @@ function AreValidFields(description, slug, destination) {
         return false;
     }
 
-	return true;
 }
 
 async function postRedirect(description, slug, destination){
@@ -89,6 +88,9 @@ async function postRedirect(description, slug, destination){
 
         // Handle the server's response
         if (res.ok) {
+            newRedirectDescription.value = "";
+            newRedirectDestination.value = "";
+            newRedirectSlug.value = "";
             location.reload();
         }else{
             handleBadRedirectStatus(res.status);

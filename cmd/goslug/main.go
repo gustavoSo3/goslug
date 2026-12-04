@@ -44,6 +44,7 @@ func main() {
 		var STORAGE_FILE_PATH string = utils.SetEnv("STORAGE_FILE_PATH", "./data/redirects.json")
 		var jsonDB *database.JSONDB = &database.JSONDB{}
 
+		// SetFilePath checks for path validity
 		err = jsonDB.SetFilePath(STORAGE_FILE_PATH)
 		if err != nil {
 			logger.Error("JSON_DB Invalid file path: "+STORAGE_FILE_PATH, err.Error())
